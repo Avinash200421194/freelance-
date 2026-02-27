@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - SmartMatch</title>
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --light: #F3F4F6;
+            --dark: #111827;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 2rem;
+            box-sizing: border-box;
+        }
+
+        .login-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), #8b5cf6);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        h2 {
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            color: #1F2937;
+        }
+
+        p.sub-text {
+            color: #6B7280;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #4B5563;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.875rem;
+            border: 1px solid #D1D5DB;
+            border-radius: 10px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            transition: all 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        button {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-top: 1rem;
+        }
+
+        button:hover {
+            background: #4338ca;
+        }
+
+        .error {
+            background: #FEE2E2;
+            color: #B91C1C;
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .create-account {
+            margin-top: 2rem;
+            color: #6B7280;
+            font-size: 0.95rem;
+            border-top: 1px solid #E5E7EB;
+            padding-top: 1.5rem;
+        }
+
+        .create-account a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="login-card">
+        <a href="/" class="logo">SmartMatch</a>
+
+        <p class="sub-text">Enter your credentials to access your workspace.</p>
+
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST">
+            <!-- Hidden role input, defaulting to user but app.py handles 'company' credential check anyway if we wanted to support simple login, or we can just assume User login here and Company login via a portal if we built one. For now this form submits role=user/company logic. 
+            The previous logic relied on role hidden input. I will default it to 'user' but maybe allow a "switch to company login" text link if needed?
+            The user said "remove company section". Let's just have one login form. 
+            However, the backend checks `role`. If I send nothing, it might fail. I'll add a hidden input "user" by default or handle it in backend.
+            Actually, the user said "remove company section", implies visually. I'll just put a hidden input likely.
+            Wait, if I want to log in as company "company"/"password123", I need role='company'.
+            I'll add a small text at bottom "Login as Company?" or just let app.py smart detect? 
+            App.py checks `request.form.get('role')`. 
+            I'll update the form to send role='user' by default. If they want company, they can use the Buyer Portal to register/login?
+            Or I can just keep the logic simplifed: One login form. If username='company', I set role='company' via JS? Or just change backend to check both.
+            I'll stick to a clean UI. I'll add a hidden input 'role' value='user' for now, but I'll add a small link "Login as Company" that just toggles the hidden input or redirects?
+            Actually, user said "remove company section".
+            I'll create a Unified Login.
+            -->
+
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" name="username" required placeholder="Enter your username">
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" required placeholder="••••••••">
+            </div>
+
+            <!-- Defaulting to user role, but logic in app.py needs to handle this. 
+                 The current app.py requires 'role'.
+                 I'll just add a select dropdown? No, user wants clean.
+                 I'll add a hidden input 'role' value='user' and maybe a small link "Are you a business? Login here" which toggles it. 
+                 OR better: I'll modify app.py to not require role and check database for user, if not found check hardcoded company.
+                 But I can't modify app.py logic too much right now without risk.
+                 I'll just add a "Log in as Company" text link that toggles the hidden field. 
+            -->
+            <input type="hidden" name="role" id="roleInput" value="user">
+
+            <button type="submit" id="submitBtn">Sign In</button>
+
+            <div class="create-account">
+                <div>New Freelancer? <a href="/register">Create Account</a></div>
+                <div style="margin-top: 0.5rem;">New Company? <a href="/register-company">Create Buyer Account</a></div>
+                <!-- Hidden toggle for dev/demo purpose if they want to use the hardcoded company login -->
+                <div style="margin-top: 1rem; font-size: 0.8rem;">
+                    <a href="#" onclick="toggleRole(event)" id="toggleLink"
+                        style="color:#9ca3af; font-weight:normal;">Login as Company</a>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function toggleRole(e) {
+            e.preventDefault();
+            const input = document.getElementById('roleInput');
+            const link = document.getElementById('toggleLink');
+            const btn = document.getElementById('submitBtn');
+            if (input.value === 'user') {
+                input.value = 'company';
+                link.innerText = 'Login as Freelancer';
+                btn.innerText = 'Sign In (Company)';
+            } else {
+                input.value = 'user';
+                link.innerText = 'Login as Company';
+                btn.innerText = 'Sign In';
+            }
+        }
+    </script>
+</body>
+
+</html>

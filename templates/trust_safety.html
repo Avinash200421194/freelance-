@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trust & Safety | SmartMatch AI</title>
+    <link rel="stylesheet" href="/static/marketplace.css">
+    <style>
+        .safety-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 2rem;
+            transition: transform 0.2s;
+        }
+
+        .safety-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .icon-box {
+            width: 64px;
+            height: 64px;
+            background: #f0f9ff;
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+
+<body style="background: #f8fafc;">
+
+    <nav class="glass-header">
+        <div class="container nav-content">
+            <a href="/" class="logo">Smart<span>Match</span></a>
+            <div class="nav-links">
+                <a href="/search" class="nav-link">Find Talent</a>
+                <a href="/register-company" class="btn btn-primary">Post a Job</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="padding-top: 6rem; padding-bottom: 6rem;">
+        <div style="text-align: center; max-width: 700px; margin: 0 auto 5rem auto;">
+            <h1 style="font-size: 3rem; margin-bottom: 1rem; color: #0f172a;">Building Trust with AI</h1>
+            <p style="font-size: 1.25rem; color: var(--text-muted); line-height: 1.6;">
+                Our platform uses advanced AI verification and secure escrow payments to ensure every collaboration is
+                safe, fair, and successful.
+            </p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem;">
+
+            <div class="safety-card">
+                <div class="icon-box">🛡️</div>
+                <h3 style="margin-bottom: 1rem; font-size: 1.5rem;">AI-Verified Freelancers</h3>
+                <p style="color: var(--text-muted); line-height: 1.7;">
+                    Every freelancer undergoes a multi-step AI verification process. We analyze GitHub repositories,
+                    portfolio headers, and past client feedback to assign a real-time Skill Score. No more guessing.
+                </p>
+            </div>
+
+            <div class="safety-card">
+                <div class="icon-box">🔒</div>
+                <h3 style="margin-bottom: 1rem; font-size: 1.5rem;">Secure Escrow Payments</h3>
+                <p style="color: var(--text-muted); line-height: 1.7;">
+                    Funds are held safely in escrow until you approve the work. Freelancers know the money is there, and
+                    you know you only pay for results that meet your standards.
+                </p>
+            </div>
+
+            <div class="safety-card">
+                <div class="icon-box">⚖️</div>
+                <h3 style="margin-bottom: 1rem; font-size: 1.5rem;">Fair Dispute Resolution</h3>
+                <p style="color: var(--text-muted); line-height: 1.7;">
+                    If verified work isn't delivered, our "Request Revision" flow allows for immediate corrections. For
+                    deeper issues, our AI mediation team steps in to review the digital paper trail.
+                </p>
+            </div>
+
+            <div class="safety-card">
+                <div class="icon-box">🕵️</div>
+                <h3 style="margin-bottom: 1rem; font-size: 1.5rem;">Identity Verification</h3>
+                <p style="color: var(--text-muted); line-height: 1.7;">
+                    We perform biometric and document checks on all Enterprise clients and Professional tier
+                    freelancers, ensuring you're dealing with real, accountable professionals.
+                </p>
+            </div>
+
+        </div>
+
+        <div
+            style="background: #0f172a; color: white; padding: 4rem; border-radius: 24px; text-align: center; margin-top: 5rem;">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">Ready to hire with confidence?</h2>
+            <p
+                style="font-size: 1.2rem; color: #cbd5e1; margin-bottom: 2.5rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Join thousands of companies using SmartMatch to build their teams securely.
+            </p>
+            <a href="/register-company" class="btn btn-primary" style="padding: 1rem 3rem; font-size: 1.2rem;">Post a
+                Job Securely &rarr;</a>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer style="background: white; padding: 4rem 0; text-align: center; border-top: 1px solid #e2e8f0;">
+        <div class="container">
+            <p style="color: var(--text-muted);">© 2026 SmartMatch AI. All rights reservd.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

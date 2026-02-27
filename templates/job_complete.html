@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Complete - Rate Freelancer</title>
+    <link rel="stylesheet" href="/static/marketplace.css">
+    <style>
+        .rating-star {
+            color: #cbd5e1;
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: color 0.1s;
+        }
+
+        .rating-star.active,
+        .rating-star:hover {
+            color: #fbbf24;
+        }
+    </style>
+</head>
+
+<body style="display: flex; align-items: center; justify-content: center; min-height: 100vh; background: #f8fafc;">
+
+    <div class="glass-card" style="padding: 3rem; text-align: center; max-width: 500px; width: 100%;">
+        <div style="font-size: 3rem; margin-bottom: 1rem;">🎉</div>
+        <h1 style="color: #10B981; margin-bottom: 0.5rem; font-size: 2rem;">Job Completed!</h1>
+        <p style="color: var(--text-muted); margin-bottom: 2rem;">The project has been marked as finished.</p>
+
+        <form method="POST" action="/job/{{ job_id }}/rate">
+            <h3 style="margin-bottom: 1rem;">Rate the Freelancer</h3>
+
+            <div style="margin-bottom: 1.5rem;">
+                <input type="hidden" name="rating" id="ratingValue" value="5">
+                <input type="hidden" name="freelancer_id" value="{{ freelancer_id }}">
+                <span class="rating-star active" onclick="setRating(1)">★</span>
+                <span class="rating-star active" onclick="setRating(2)">★</span>
+                <span class="rating-star active" onclick="setRating(3)">★</span>
+                <span class="rating-star active" onclick="setRating(4)">★</span>
+                <span class="rating-star active" onclick="setRating(5)">★</span>
+            </div>
+
+            <div style="margin-bottom: 2rem; text-align: left;">
+                <label style="display: block; font-weight: 700; margin-bottom: 0.5rem; color: var(--dark);">Comments
+                    (Optional)</label>
+                <textarea name="comment" rows="3" placeholder="How was their performance?"
+                    style="width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; font-size: 0.95rem;"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Rating</button>
+        </form>
+    </div>
+
+    <script>
+        function setRating(val) {
+            document.getElementById('ratingValue').value = val;
+            let stars = document.querySelectorAll('.rating-star');
+            stars.forEach((star, index) => {
+                if (index < val) star.classList.add('active');
+                else star.classList.remove('active');
+            });
+        }
+    </script>
+</body>
+
+</html>

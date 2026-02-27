@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ query }} - Search Results | SmartMatch Market</title>
+    <link rel="stylesheet" href="/static/marketplace.css">
+    <style>
+        .results-header {
+            margin: 2rem 0;
+        }
+
+        .results-count {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+
+        #scroll-loader {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+            grid-column: 1 / -1;
+        }
+
+        #scroll-loader .spinner {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            border: 4px solid rgba(99, 102, 241, 0.2);
+            border-top-color: #6366f1;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        #scroll-loader p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+        #end-message {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+            grid-column: 1 / -1;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="container nav-content">
+            <a href="/" class="logo">Smart<span>Match</span></a>
+            <div class="nav-links">
+                <a href="/search" class="nav-link">Find Talent</a>
+                <a href="#" class="nav-link">Find Work</a>
+                {% if session.get('user_logged_in') or session.get('company_logged_in') %}
+                <a href="/logout" class="nav-link" style="color:#ef4444;">Logout</a>
+                {% else %}
+                <a href="/login" class="nav-link">Log In</a>
+                <a href="/register" class="btn btn-primary">Join Now</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="results-header">
+            <h1>{% if query %}Results for "{{ query }}"{% else %}Browse All Freelancers{% endif %}</h1>
+            <div class="results-count">Found <strong>{{ total }}</strong> services available</div>
+        </div>
+
+        <div class="freelancer-grid" id="freelancer-grid">
+            {% for f in freelancers %}
+            <div class="gig-card">
+                <a href="/profile/{{ f.freelancer_id }}" style="display:block; text-decoration: none; color: inherit;">
+                    <div class="gig-image"></div>
+                    <div class="gig-details">
+                        <div class="seller-info">
+                            <div class="seller-avatar">{{ f.name[0] }}</div>
+                            <div style="font-weight: 600; font-size: 0.9rem;">{{ f.name }}</div>
+                            <div style="font-size: 0.75rem; color: #94a3b8; margin-left: 0.5rem;">Level 2 Seller</div>
+                        </div>
+                        <div class="gig-title">I will be your expert {{ f.primary_role.lower() }} for any project</div>
+                        <div class="gig-rating">
+                            <span>★ {{ f.overall_rating }}</span>
+                            <span style="color: var(--text-muted); font-weight: 400;">({{ (f.overall_rating * 12)|int
+                                }})</span>
+                        </div>
+                    </div>
+                    <div class="gig-footer">
+                        <div class="price-label">Starting at</div>
+                        <div class="price-val">${{ f.hourly_rate }}</div>
+                    </div>
+                </a>
+            </div>
+            {% else %}
+            <div style="grid-column: 1/-1; text-align: center; padding: 4rem;">
+                <h3 style="color: var(--text-muted);">No services found matching your search.</h3>
+                <a href="/" class="btn btn-secondary" style="margin-top: 1rem;">Browse Categories</a>
+            </div>
+            {% endfor %}
+
+            <div id="scroll-loader">
+                <div class="spinner"></div>
+                <p>Loading more freelancers...</p>
+            </div>
+
+            <div id="end-message">
+                ✓ You've viewed all available freelancers
+            </div>
+        </div>
+    </div>
+
+    <!-- Pass Jinja variables to JS via data attributes to avoid formatting issues -->
+    <div id="page-data" data-page="{{ page }}" data-has-more="{% if has_more %}1{% else %}0{% endif %}"
+        data-query="{{ query|e }}" data-count="{{ freelancers|length }}" style="display:none;"></div>
+
+    <script>
+        /* eslint-disable */
+        (function () {
+            var pageData = document.getElementById('page-data');
+            var currentPage = parseInt(pageData.getAttribute('data-page'));
+            var hasMore = pageData.getAttribute('data-has-more') === '1';
+            var isLoading = false;
+            var query = pageData.getAttribute('data-query');
+            var initialCount = parseInt(pageData.getAttribute('data-count'));
+            var grid = document.getElementById('freelancer-grid');
+            var loader = document.getElementById('scroll-loader');
+            var endMsg = document.getElementById('end-message');
+            var perPage = 50;
+
+            if (!hasMore && initialCount > 0) {
+                endMsg.style.display = 'block';
+            }
+
+            function createCard(f) {
+                var name = f.name || 'Unknown';
+                var role = (f.primary_role || 'freelancer').toLowerCase();
+                var rating = f.overall_rating || 0;
+                var rate = f.hourly_rate || 0;
+                var fid = f.freelancer_id || '';
+                var reviewCount = Math.floor(rating * 12);
+
+                var card = document.createElement('div');
+                card.className = 'gig-card';
+                card.innerHTML =
+                    '<a href="/profile/' + fid + '" style="display:block; text-decoration: none; color: inherit;">' +
+                    '<div class="gig-image"></div>' +
+                    '<div class="gig-details">' +
+                    '<div class="seller-info">' +
+                    '<div class="seller-avatar">' + name[0] + '</div>' +
+                    '<div style="font-weight: 600; font-size: 0.9rem;">' + name + '</div>' +
+                    '<div style="font-size: 0.75rem; color: #94a3b8; margin-left: 0.5rem;">Level 2 Seller</div>' +
+                    '</div>' +
+                    '<div class="gig-title">I will be your expert ' + role + ' for any project</div>' +
+                    '<div class="gig-rating">' +
+                    '<span>★ ' + rating + '</span>' +
+                    '<span style="color: var(--text-muted); font-weight: 400;">(' + reviewCount + ')</span>' +
+                    '</div>' +
+                    '</div>' +
+                    '<div class="gig-footer">' +
+                    '<div class="price-label">Starting at</div>' +
+                    '<div class="price-val">$' + rate + '</div>' +
+                    '</div>' +
+                    '</a>';
+                return card;
+            }
+
+            function loadMore() {
+                if (isLoading || !hasMore) return;
+                isLoading = true;
+                loader.style.display = 'block';
+
+                var nextPage = currentPage + 1;
+                var url = '/search?q=' + encodeURIComponent(query) + '&page=' + nextPage + '&per_page=' + perPage + '&ajax=1';
+
+                fetch(url)
+                    .then(function (res) { return res.json(); })
+                    .then(function (data) {
+                        data.freelancers.forEach(function (f) {
+                            grid.insertBefore(createCard(f), loader);
+                        });
+
+                        currentPage = data.page;
+                        hasMore = data.has_more;
+                        loader.style.display = 'none';
+                        isLoading = false;
+
+                        if (!hasMore) {
+                            endMsg.style.display = 'block';
+                        }
+                    })
+                    .catch(function (err) {
+                        console.error('Error loading more:', err);
+                        loader.style.display = 'none';
+                        isLoading = false;
+                    });
+            }
+
+            window.addEventListener('scroll', function () {
+                if (isLoading || !hasMore) return;
+                var scrollBottom = window.innerHeight + window.scrollY;
+                var threshold = document.body.offsetHeight - 400;
+                if (scrollBottom >= threshold) {
+                    loadMore();
+                }
+            });
+        })();
+    </script>
+
+</body>
+
+</html>

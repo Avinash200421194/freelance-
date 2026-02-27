@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ job.title }} | SmartMatch</title>
+    <link rel="stylesheet" href="/static/marketplace.css">
+</head>
+
+<body>
+    <nav class="glass-header">
+        <div class="container nav-content">
+            <a href="/" class="logo">Smart<span>Match</span></a>
+            <div class="nav-links">
+                <a href="/search" class="nav-link">Find Talent</a>
+                <a href="/company" class="btn btn-primary">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 900px; padding-top: 4rem; padding-bottom: 6rem;">
+        <a href="/" class="nav-link" style="display:inline-block; margin-bottom: 1rem;">← Back to Jobs</a>
+
+        <div class="glass-card" style="padding: 3rem; border-radius: 20px;">
+            <div style="display: flex; gap: 1.5rem; align-items: flex-start; margin-bottom: 2rem;">
+                <div
+                    style="width: 80px; height: 80px; background: white; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-sm); flex-shrink: 0;">
+                    <img src="{{ job.company_logo }}" alt="{{ job.company_name }}"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div>
+                    <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">{{ job.title }}</h1>
+                    <div style="font-size: 1.1rem; color: var(--text-muted);">
+                        at <span style="font-weight: 700; color: var(--dark);">{{ job.company_name }}</span>
+                        <span
+                            style="background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: 600; vertical-align: middle; margin-left: 0.5rem;">Verified
+                            Enterprise</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 3rem;">
+                <!-- Budget Section -->
+                <div style="background: #f8fafc; padding: 1.5rem; border-radius: 12px; border: 1px solid #e2e8f0;">
+                    <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem;">💰 Budget</div>
+                    <div style="font-size: 1.5rem; font-weight: 700; color: var(--primary);">₹{{ job.budget_inr }}</div>
+                    <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">Set your budget range
+                        or fixed price.</div>
+                    <div
+                        style="font-size: 0.75rem; color: #166534; background: #dcfce7; padding: 2px 6px; border-radius: 4px; display: inline-block; margin-top: 0.5rem;">
+                        Tip: Fair budgets attract serious freelancers.</div>
+                </div>
+
+                <!-- Deadline Section -->
+                <div style="background: #f8fafc; padding: 1.5rem; border-radius: 12px; border: 1px solid #e2e8f0;">
+                    <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem;">📅 Deadline</div>
+                    <div style="font-size: 1.5rem; font-weight: 700; color: var(--dark);">{{ job.deadline_date }}</div>
+                    <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">When do you need this
+                        completed?</div>
+                    <div
+                        style="font-size: 0.75rem; color: #ea580c; background: #ffedd5; padding: 2px 6px; border-radius: 4px; display: inline-block; margin-top: 0.5rem;">
+                        {{ job.duration_days }} Days Duration</div>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 3rem;">
+                <h3 style="margin-bottom: 1rem;">About the Job</h3>
+                <p style="font-size: 1.1rem; line-height: 1.7; color: var(--text-main);">
+                    {{ job.description }}
+                </p>
+
+                <!-- Attachments Section -->
+                <div
+                    style="margin-top: 2rem; border: 1px dashed #cbd5e1; padding: 1.5rem; border-radius: 12px; background: #f8fafc;">
+                    <h4 style="margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                        📎 Attachments
+                    </h4>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">Upload reference files, wireframes, or
+                        documents to help freelancers understand your vision.</p>
+                    <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                        <div
+                            style="background: white; padding: 0.5rem 1rem; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem;">
+                            📄 Project_Brief.pdf
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 3rem;">
+                <h3 style="margin-bottom: 1rem;">Required Skills</h3>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+                    {% for skill in job.required_skills.split(',') %}
+                    <span
+                        style="background: white; border: 1px solid #e2e8f0; padding: 0.5rem 1rem; border-radius: 8px; font-weight: 500;">{{
+                        skill.strip() }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            {% if has_applied %}
+            <div
+                style="background: #e0f2fe; color: #0284c7; padding: 1rem; border-radius: 12px; text-align: center; font-weight: 600;">
+                ✓ You have applied for this job
+            </div>
+            {% else %}
+
+            {% if is_quick_task %}
+            <!-- Quick Task: Instant Start -->
+            <div id="quick-apply-section">
+                <form action="/job/{{ job.job_id }}/start" method="POST">
+                    <button type="submit" class="btn btn-primary"
+                        style="width: 100%; padding: 1rem; font-size: 1.2rem; background: #10b981;">
+                        Apply Now & Start Tracking
+                    </button>
+                    <p style="text-align: center; margin-top: 1rem; font-size: 0.9rem; color: var(--text-muted);">
+                        This is a quick task. Placing a bid is not required.
+                    </p>
+                </form>
+            </div>
+            {% else %}
+            <!-- Regular Job: Proposal Required -->
+            <div id="apply-section">
+                <button
+                    onclick="document.getElementById('application-form').style.display='block'; this.style.display='none'"
+                    class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.2rem;">Apply Now</button>
+
+                <form id="application-form" action="/job/{{ job.job_id }}/apply" method="POST"
+                    style="display: none; margin-top: 1rem; background: #f8fafc; padding: 1.5rem; border-radius: 12px; border: 1px solid #cbd5e1;">
+                    <h3 style="margin-bottom: 1rem;">Submit Proposal</h3>
+
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display:block; font-weight:600; margin-bottom:0.5rem;">Bid Amount (USD)</label>
+                        <input type="number" name="bid_amount" placeholder="Your price" required
+                            style="width:100%; padding:0.8rem; border-radius:8px; border:1px solid #cbd5e1;">
+                    </div>
+
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display:block; font-weight:600; margin-bottom:0.5rem;">Cover Letter</label>
+                        <textarea name="cover_letter" rows="4" placeholder="Why are you the best fit?" required
+                            style="width:100%; padding:0.8rem; border-radius:8px; border:1px solid #cbd5e1;"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Proposal</button>
+                    <button type="button" onclick="location.reload()"
+                        style="background:none; border:none; color:#64748b; margin-top:0.5rem; cursor:pointer; width:100%;">Cancel</button>
+                </form>
+            </div>
+            {% endif %}
+
+            {% endif %}
+        </div>
+    </div>
+</body>
+
+</html>

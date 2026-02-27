@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Entrepreneur | AI-Powered Job Matching</title>
+    <link rel="stylesheet" href="/static/marketplace.css">
+    <style>
+        /* Specific Landing Overrides */
+        .glass-header {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(14, 165, 233, 0.1);
+        }
+
+        .ai-chip {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            display: inline-block;
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="glass-header">
+        <div class="container nav-content">
+            <a href="/" class="logo">Smart<span>Match</span></a>
+            <div class="nav-links">
+                <a href="/search" class="nav-link">Find Talent</a>
+                <a href="/register-company" class="nav-link">Create a Buyer Account</a>
+                <a href="/trust-safety" class="nav-link">Trust & Safety</a>
+                {% if session.get('user_logged_in') or session.get('company_logged_in') %}
+                {% if session.get('company_logged_in') %}
+                <a href="/company" class="btn btn-primary">Dashboard</a>
+                {% else %}
+                <a href="/profile/{{ session.get('user_id') }}" class="btn btn-secondary">My Profile</a>
+                {% endif %}
+                <a href="/logout" class="nav-link" style="color:#ef4444;">Logout</a>
+                {% else %}
+                <a href="/login" class="nav-link">Log In</a>
+                <a href="/register" class="btn btn-primary">Join Now</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero"
+        style="background: radial-gradient(circle at 60% top, rgba(14, 165, 233, 0.1) 0%, transparent 60%); padding: 5rem 0;">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="ai-chip">AI-Verified Matching 3.0</div>
+                <h1 style="font-size: 3.8rem; letter-spacing: -1px; margin-bottom: 1.5rem;">
+                    Find the Right Entrepreneur, <br>
+                    <span style="color: var(--primary);">Every Time.</span>
+                </h1>
+                <p style="font-size: 1.3rem;">Stop guessing. Our AI engine analyzes millions of data points to connect
+                    you with verified talent instantly.</p>
+
+                <form action="/search" method="GET" class="search-box glass-card"
+                    style="box-shadow: var(--shadow-glow); border: 1px solid rgba(14, 165, 233, 0.4);">
+                    <input type="text" name="q" class="search-input"
+                        placeholder="Ask AI to find a developer, designer, or marketer...">
+                    <button type="submit" class="search-btn"
+                        style="border-radius: 12px; width: auto; padding: 0 1.5rem;">Find Talent</button>
+                </form>
+
+                <div style="margin-top: 2rem; display: flex; gap: 2rem; align-items: center;">
+                    <div style="display:flex; align-items:center; gap:0.5rem;">
+                        <span style="font-size: 1.5rem; color: var(--secondary);">✔</span>
+                        <span style="font-weight:600; color: var(--text-muted);">Verified Skills</span>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:0.5rem;">
+                        <span style="font-size: 1.5rem; color: var(--secondary);">⚡</span>
+                        <span style="font-weight:600; color: var(--text-muted);">Smart Matching</span>
+                    </div>
+
+                    <div style="margin-left: auto; padding-left: 1rem; border-left: 2px solid #e2e8f0;">
+                        <span style="font-size: 0.9rem; color: var(--text-muted); margin-right: 0.5rem;">Hiring?</span>
+                        <a href="/register-company"
+                            style="color: var(--primary); font-weight: 700; text-decoration: none;">Post a Job
+                            &rarr;</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-image" style="position: relative;">
+                <img src="/static/images/ai_connection_hero_1770012346000.png" alt="AI Network"
+                    style="width: 100%; border-radius: 24px; box-shadow: var(--shadow-lg); filter: contrast(1.05);">
+            </div>
+        </div>
+    </section>
+
+    <!-- Jobs Showcase Section -->
+    <section class="container" style="margin-bottom: 6rem; padding-top: 4rem;">
+
+        <!-- Section 1: Quick Tasks (Small Jobs) -->
+        <div style="margin-bottom: 4rem;">
+            <h2 class="section-title" style="margin-bottom: 0.5rem;">Quick Tasks <span
+                    style="font-size: 1rem; color: var(--text-muted); font-weight: 400;">(5-10 Days)</span></h2>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">Micro-projects perfect for building your rating.
+            </p>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem;">
+                {% for job in small_jobs %}
+                <div class="glass-card" style="padding: 1.5rem; border-radius: 16px; border: 1px solid #e2e8f0;">
+                    <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem;">
+                        <img src="{{ job.company_logo }}"
+                            style="width: 40px; height: 40px; border-radius: 8px; object-fit: cover;">
+                        <div>
+                            <div style="font-weight: 700; font-size: 0.95rem;">{{ job.company_name }}</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">{{
+                                job.required_skills.split(',')[0] }}</div>
+                        </div>
+                        <div style="margin-left: auto; font-weight: 700; color: var(--primary);">₹{{ job.budget_inr }}
+                        </div>
+                    </div>
+                    <div
+                        style="font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                        {{ job.title }}</div>
+                    <a href="/job/{{ job.job_id }}" class="btn btn-secondary"
+                        style="width: 100%; padding: 0.5rem;">Apply Now</a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Section 2: Professional Projects (Medium Jobs) -->
+        <div style="margin-bottom: 4rem;">
+            <h2 class="section-title" style="margin-bottom: 0.5rem;">Professional Projects <span
+                    style="font-size: 1rem; color: var(--text-muted); font-weight: 400;">(15 Days - 1 Month)</span></h2>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">Standard engagements for experienced freelancers.
+            </p>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 2rem;">
+                {% for job in medium_jobs %}
+                <div class="glass-card"
+                    style="padding: 2rem; border-radius: 16px; border-left: 4px solid var(--secondary);">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                        <div style="display: flex; gap: 1rem; align-items: center;">
+                            <img src="{{ job.company_logo }}"
+                                style="width: 48px; height: 48px; border-radius: 8px; object-fit: cover;">
+                            <div>
+                                <div style="font-weight: 700;">{{ job.company_name }}</div>
+                                <div style="font-size: 0.8rem; color: var(--text-muted);">Verified Client</div>
+                            </div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 1.1rem; font-weight: 800; color: var(--dark);">₹{{ job.budget_inr }}
+                            </div>
+                            <div style="font-size: 0.8rem; color: var(--text-muted);">Fixed Price</div>
+                        </div>
+                    </div>
+                    <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem;">{{ job.title }}</h3>
+                    <p
+                        style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; margin-bottom: 1rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                        {{ job.description }}</p>
+                    <a href="/job/{{ job.job_id }}" class="btn btn-primary" style="width: 100%;">View Details</a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Section 3: Enterprise Initiatives (Large Jobs) -->
+        <div>
+            <h2 class="section-title" style="margin-bottom: 0.5rem;">Enterprise Initiatives <span
+                    style="font-size: 1rem; color: var(--text-muted); font-weight: 400;">(2-5 Months)</span></h2>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">High-impact, long-term contracts.</p>
+
+            <div style="display: grid; grid-template-columns: 1fr; gap: 1.5rem;">
+                {% for job in large_jobs %}
+                <div class="glass-card"
+                    style="padding: 2rem; border-radius: 20px; display: flex; align-items: center; justify-content: space-between; gap: 2rem;">
+                    <div style="display: flex; gap: 1.5rem; align-items: center; flex: 1;">
+                        <img src="{{ job.company_logo }}"
+                            style="width: 64px; height: 64px; border-radius: 12px; object-fit: cover;">
+                        <div>
+                            <h3 style="margin-bottom: 0.25rem;">{{ job.title }}</h3>
+                            <div style="color: var(--text-muted);">{{ job.company_name }} • <span
+                                    style="color: var(--accent); font-weight: 600;">Long Term</span></div>
+                        </div>
+                    </div>
+                    <div style="text-align: right; min-width: 150px;">
+                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--dark);">₹{{ job.budget_inr }}
+                        </div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">Total Budget</div>
+                    </div>
+                    <div>
+                        <a href="/job/{{ job.job_id }}" class="btn btn-primary" style="padding: 0.75rem 2rem;">Apply
+                            Now</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: var(--dark); color: white; padding: 4rem 0; margin-top: 4rem;">
+        <div class="container" style="text-align: center; opacity: 0.8;">
+            <p style="font-weight: 600; font-size: 1.2rem; margin-bottom: 1rem;">Smart Entrepreneur Job Matching
+                Platform</p>
+            <p style="font-size: 0.9rem;">Empowering the future of work with artificial intelligence.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Match Results - SmartMatch</title>
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --green: #10B981;
+            --light: #F3F4F6;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--light);
+            padding-bottom: 4rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .header {
+            margin-bottom: 2rem;
+        }
+
+        .logo {
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 1.5rem;
+        }
+
+        .job-context {
+            background: #111827;
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+
+        .job-context h1 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .job-context p {
+            color: #9CA3AF;
+            margin-top: 0.5rem;
+        }
+
+        .card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            display: grid;
+            grid-template-columns: 1fr 150px 150px;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .card.top-match {
+            border-left-color: var(--green);
+        }
+
+        .profile-info h3 {
+            margin: 0 0 0.25rem 0;
+        }
+
+        .match-score {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--green);
+            text-align: center;
+        }
+
+        .match-label {
+            font-size: 0.8rem;
+            color: #6B7280;
+            text-align: center;
+            display: block;
+        }
+
+        .predicted-rating {
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+
+        .tag {
+            background: #EEF2FF;
+            color: var(--primary);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="/" class="logo">SmartMatch.ai</a>
+        </div>
+
+        <div class="job-context">
+            <div style="text-transform: uppercase; letter-spacing: 1px; font-size: 0.8rem; color: var(--green);">
+                Matching for Job</div>
+            <h1>{{ job.title }}</h1>
+            <p>Required Skills: {{ job.required_skills }}</p>
+            <p>Budget: ${{ job.budget }}</p>
+        </div>
+
+        <h3>Top AI Recommendations</h3>
+
+        {% for m in matches %}
+        <div class="card {% if loop.index <= 3 %}top-match{% endif %}">
+            <div class="profile-info">
+                <h3>{{ m.name }}</h3>
+                <div class="tags">
+                    {% if m.skill_match > 80 %}<span class="tag">High Skill Match</span>{% endif %}
+                    {% if m.predicted_rating > 4.5 %}<span class="tag">Top Performer</span>{% endif %}
+                    {% if m.match_score > 90 %}<span class="tag" style="background:#DCFCE7; color:var(--green)">Best
+                        Fit</span>{% endif %}
+                </div>
+            </div>
+            <div class="predicted-rating">
+                <div>{{ m.predicted_rating }}/5.0</div>
+                <span class="match-label">Predicted Rating</span>
+            </div>
+            <div>
+                <div class="match-score">{{ m.match_score }}%</div>
+                <span class="match-label">Match Score</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+
+</html>

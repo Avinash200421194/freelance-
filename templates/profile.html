@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ freelancer.name }} - Professional Profile</title>
+    <link rel="stylesheet" href="/static/marketplace.css">
+    <style>
+        .profile-header {
+            background: white;
+            padding: 3rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .sidebar-card {
+            position: sticky;
+            top: 100px;
+        }
+
+        /* Stats Bars */
+        .stat-row {
+            margin-bottom: 1rem;
+        }
+
+        .stat-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+            font-weight: 500;
+        }
+
+        .progress-bg {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            background: var(--primary);
+            width: 0%;
+            transition: width 1s ease;
+        }
+
+        .badge {
+            background: #f0f9ff;
+            color: #0284c7;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            border: 1px solid #bae6fd;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="glass-header">
+        <div class="container nav-content">
+            <a href="/" class="logo">Smart<span>Match</span></a>
+            <div class="nav-links">
+                <a href="/search" class="nav-link">Find Talent</a>
+                {% if session.get('user_logged_in') or session.get('company_logged_in') %}
+                <a href="/logout" class="nav-link" style="color:#ef4444;">Logout</a>
+                {% else %}
+                <a href="/login" class="nav-link">Log In</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <div class="container profile-grid" style="margin-bottom: 4rem;">
+        <!-- Left Sidebar: Professional Card -->
+        <aside class="sidebar-card">
+            <div class="gig-card" style="padding: 2rem; border-top: 5px solid var(--primary);">
+                <div style="text-align: center; margin-bottom: 1.5rem;">
+                    <div
+                        style="width: 100px; height: 100px; background: var(--dark); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; margin: 0 auto 1rem auto;">
+                        {{ freelancer.name[0] }}
+                    </div>
+                    <h1 style="font-size: 1.5rem; margin-bottom: 0.5rem;">{{ freelancer.name }}</h1>
+                    <p style="color: var(--text-muted);">{{ freelancer.title }}</p>
+                    <div
+                        style="margin-top: 1rem; display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap;">
+                        <span class="badge">🏆 Top Rated</span>
+                        {% if freelancer.verified_status == 'Verified' %}
+                        <span class="badge" style="background:#dcfce7; color:#166534; border-color:#86efac;">✅ AI
+                            Verified</span>
+                        {% elif freelancer.verified_status == 'Flagged' %}
+                        <span class="badge" style="background:#fee2e2; color:#b91c1c; border-color:#fca5a5;">🚩
+                            Suspicious</span>
+                        {% else %}
+                        <span class="badge" style="background:#fef9c3; color:#a16207; border-color:#fde047;">⚠️ Pending
+                            Verify</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div style="border-top: 1px solid #f1f5f9; padding-top: 1.5rem;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+                        <span style="color: var(--text-muted);">From</span>
+                        <strong>{{ freelancer.location }}</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+                        <span style="color: var(--text-muted);">Member Since</span>
+                        <strong>Jan 2026</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+                        <span style="color: var(--text-muted);">Trust Score</span>
+                        <strong style="color: var(--secondary);">{{ freelancer.get('safety_score', 85)|int
+                            }}/100</strong>
+                    </div>
+                </div>
+
+                <a href="/hire/{{ freelancer.freelancer_id }}" class="btn btn-primary"
+                    style="width: 100%; margin-top: 1.5rem;">Contact Me</a>
+            </div>
+
+            <!-- Dynamic Rating Box -->
+            <div class="gig-card" style="padding: 1.5rem; margin-top: 1.5rem;">
+                <h3 style="font-size: 1.1rem; margin-bottom: 1rem;">Dynamic Performance</h3>
+
+                <div class="stat-row">
+                    <div class="stat-label"><span>Job Completion</span> <span>{{ freelancer.get('job_completion', 98)
+                            }}%</span></div>
+                    <div class="progress-bg">
+                        <div class="progress-fill" style="width: {{ freelancer.get('job_completion', 98) }}%;"></div>
+                    </div>
+                </div>
+                <div class="stat-row">
+                    <div class="stat-label"><span>On-Time Delivery</span> <span>95%</span></div>
+                    <div class="progress-bg">
+                        <div class="progress-fill" style="width: 95%;"></div>
+                    </div>
+                </div>
+                <div class="stat-row">
+                    <div class="stat-label"><span>Code Quality (AI)</span> <span>92%</span></div>
+                    <div class="progress-bg">
+                        <div class="progress-fill" style="width: 92%;"></div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Right Content -->
+        <main>
+            <div
+                style="background: white; padding: 3rem; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03); margin-bottom: 2rem;">
+
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem;">
+                    <h2 style="font-size: 2rem; font-weight: 800; color: #1e293b; margin: 0;">About Me</h2>
+                    <div style="height: 4px; width: 60px; background: var(--primary); border-radius: 2px;"></div>
+                </div>
+
+                <div
+                    style="background: #f8fafc; border-left: 5px solid var(--primary); padding: 1.5rem 2rem; border-radius: 0 12px 12px 0; margin-bottom: 2.5rem;">
+                    <p
+                        style="color: #334155; font-size: 1.25rem; line-height: 1.7; font-weight: 450; margin: 0; font-family: 'Outfit', sans-serif;">
+                        {{ freelancer.bio }}
+                    </p>
+                </div>
+
+                <div style="margin-bottom: 3rem;">
+                    <h3
+                        style="font-size: 1.2rem; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <span style="font-size: 1.5rem;">🛠️</span> Technical Arsenal
+                    </h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+                        {% for skill in skills_list %}
+                        <span
+                            style="background: white; color: #0f172a; padding: 0.5rem 1.25rem; border-radius: 100px; font-weight: 600; font-size: 0.95rem; border: 2px solid #f1f5f9; transition: all 0.2s ease; cursor: default; box-shadow: 0 2px 4px rgba(0,0,0,0.02);"
+                            onmouseover="this.style.borderColor='var(--primary)'; this.style.color='var(--primary)';"
+                            onmouseout="this.style.borderColor='#f1f5f9'; this.style.color='#0f172a';">
+                            {{ skill }}
+                        </span>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div style="border-top: 1px solid #f1f5f9; padding-top: 2.5rem;">
+                    <h2 style="font-size: 1.75rem; font-weight: 800; color: #1e293b; margin-bottom: 2rem;">Work History
+                        & Verified Reviews</h2>
+
+                    {% if reviews %}
+                    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        {% for review in reviews %}
+                        <div style="border-bottom: 1px solid #f1f5f9; padding-bottom: 1.5rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <h4 style="font-size: 1.1rem; font-weight: 600;">{{ review.get('title', 'Project') }}
+                                </h4>
+                                <div style="color: #f59e0b; font-weight: 700;">★ {{ review.get('rating', 5.0)|int }}.0
+                                </div>
+                            </div>
+                            <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem;">
+                                {{ review.date }}
+                            </div>
+                            <p style="color: var(--text-main); font-style: italic;">"{{ review.comment }}"</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div
+                        style="text-align: center; padding: 2rem; background: #f8fafc; border-radius: 12px; color: var(--text-muted);">
+                        No work history yet. Hire {{ freelancer.name }} for their first big project!
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Pricing Packages -->
+                <h2 style="margin-bottom: 1.5rem;">Services & Pricing</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                    <div class="card"
+                        style="background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 2rem; position: relative; overflow: hidden;">
+                        <h3 style="color: var(--text-main); margin-bottom: 0.5rem;">Standard Consultation</h3>
+                        <div style="font-size: 2rem; font-weight: 800; color: var(--dark); margin-bottom: 1rem;">${{
+                            freelancer.hourly_rate }} <span
+                                style="font-size: 1rem; color: var(--text-muted); font-weight: 500;">/ hr</span></div>
+                        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">1-hour dedicated consultation to
+                            discuss
+                            your project needs and strategy.</p>
+                        <ul style="list-style: none; padding: 0; margin-bottom: 2rem; color: var(--text-muted);">
+                            <li style="margin-bottom: 0.5rem;">✔ Live Strategy Call</li>
+                            <li style="margin-bottom: 0.5rem;">✔ Project Documentation</li>
+                            <li style="margin-bottom: 0.5rem;">✔ 24h Delivery</li>
+                        </ul>
+                        <a href="/hire/{{ freelancer.freelancer_id }}" class="btn btn-secondary"
+                            style="width: 100%;">Select</a>
+                    </div>
+
+                    <div class="card"
+                        style="background: #0f172a; color: white; border-radius: 12px; padding: 2rem; position: relative; overflow: hidden;">
+                        <div
+                            style="position: absolute; top: 15px; right: 15px; background: var(--secondary); font-size: 0.7rem; padding: 2px 8px; border-radius: 4px; font-weight: bold; text-transform: uppercase;">
+                            Most Popular</div>
+                        <h3 style="color: white; margin-bottom: 0.5rem;">Full Project Sprint</h3>
+                        <div style="font-size: 2rem; font-weight: 800; color: white; margin-bottom: 1rem;">${{
+                            (freelancer.hourly_rate * 40)|int }} <span
+                                style="font-size: 1rem; opacity: 0.7; font-weight: 500;">/ week</span></div>
+                        <p style="opacity: 0.8; margin-bottom: 1.5rem;">Dedicated 40-hour week to accelerate your
+                            development or design needs.</p>
+                        <ul style="list-style: none; padding: 0; margin-bottom: 2rem; opacity: 0.9;">
+                            <li style="margin-bottom: 0.5rem;">✔ Dedicated Resource</li>
+                            <li style="margin-bottom: 0.5rem;">✔ Daily Standups</li>
+                            <li style="margin-bottom: 0.5rem;">✔ Source Code Access</li>
+                        </ul>
+                        <a href="/hire/{{ freelancer.freelancer_id }}" class="btn btn-primary"
+                            style="width: 100%;">Select</a>
+                    </div>
+                </div>
+
+        </main>
+    </div>
+</body>
+
+</html>

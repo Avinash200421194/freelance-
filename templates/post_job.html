@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post a Job - SmartMatch</title>
+    <link rel="stylesheet" href="/static/marketplace.css">
+</head>
+
+<body style="background: #f8fafc;">
+    <nav class="glass-header">
+        <div class="container nav-content">
+            <a href="/" class="logo">Smart<span>Match</span></a>
+            <div class="nav-links">
+                <a href="/company" class="btn btn-secondary">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 800px; padding-top: 4rem; padding-bottom: 6rem;">
+        <div class="glass-card" style="padding: 3rem; border-radius: 20px;">
+            <h1 style="margin-bottom: 0.5rem; font-size: 2rem;">Post a Job</h1>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">Once registered, companies can post jobs using a
+                guided form:</p>
+
+            <form method="POST" action="/post-job" enctype="multipart/form-data">
+
+                <div style="margin-bottom: 2rem;">
+                    <label style="display: block; font-weight: 700; margin-bottom: 0.5rem; color: var(--dark);">Job
+                        Title</label>
+                    <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem;">“What’s the main
+                        task you need done?”<br>(Example: ‘React Developer for Dashboard UI’)</div>
+                    <input type="text" name="title" required
+                        style="width: 100%; padding: 1rem; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 1.1rem;">
+                </div>
+
+                <div style="margin-bottom: 2rem;">
+                    <label style="display: block; font-weight: 700; margin-bottom: 0.5rem; color: var(--dark);">Job
+                        Description</label>
+                    <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem;">“Describe your
+                        project clearly. Include scope, deliverables, and expectations.”</div>
+                    <textarea name="description" rows="6" required
+                        style="width: 100%; padding: 1rem; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 1rem; font-family: inherit;"></textarea>
+                </div>
+
+                <div style="margin-bottom: 2rem;">
+                    <label style="display: block; font-weight: 700; margin-bottom: 0.5rem; color: var(--dark);">Skills
+                        Required</label>
+                    <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem;">“Which skills or
+                        tools are essential?”<br>(Example: Node.js, MongoDB, Figma)</div>
+                    <input type="text" name="skills" required
+                        style="width: 100%; padding: 1rem; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 1rem;">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                    <div>
+                        <label
+                            style="display: block; font-weight: 700; margin-bottom: 0.5rem; color: var(--dark);">Budget</label>
+                        <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem;">“Set your
+                            budget range or fixed price.”</div>
+                        <div
+                            style="font-size: 0.75rem; color: #166534; background: #dcfce7; padding: 4px; border-radius: 4px; margin-bottom:0.5rem; display:inline-block;">
+                            (Tip: Fair budgets attract serious freelancers.)</div>
+                        <input type="number" name="budget" required
+                            style="width: 100%; padding: 1rem; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 1rem;">
+                    </div>
+                    <div>
+                        <label
+                            style="display: block; font-weight: 700; margin-bottom: 0.5rem; color: var(--dark);">Deadline</label>
+                        <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem;">“When do you
+                            need this completed?”</div>
+                        <input type="number" name="duration" required placeholder="Days"
+                            style="width: 100%; padding: 1rem; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 1rem;">
+                    </div>
+                </div>
+
+                <div
+                    style="background: #f1f5f9; padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; border: 1px dashed #cbd5e1;">
+                    <label
+                        style="display: block; font-weight: 700; margin-bottom: 0.5rem; color: var(--dark);">Attachments</label>
+                    <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">“Upload reference
+                        files, wireframes, or documents to help freelancers understand your vision.”</div>
+                    <input type="file" name="attachments" multiple style="width: 100%;">
+                </div>
+
+                <button type="submit" class="btn btn-primary"
+                    style="width: 100%; padding: 1.25rem; font-size: 1.2rem;">Post Job Now</button>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Company Profile - SmartMatch</title>
+    <style>
+        :root {
+            --primary: #0ea5e9;
+            /* Sky Blue/Teal to match new theme */
+            --light: #F0F9FF;
+            --dark: #0f172a;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 2rem;
+            box-sizing: border-box;
+        }
+
+        .register-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), #0284c7);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        h2 {
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            color: #1e293b;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #334155;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #475569;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            font-family: inherit;
+            transition: all 0.2s;
+            background: #f8fafc;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+        }
+
+        button {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(14, 165, 233, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(14, 165, 233, 0.4);
+        }
+
+        .tip {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 0.25rem;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="register-card">
+        <div style="text-align: center;">
+            <a href="/" class="logo">SmartMatch</a>
+            <h2>Create a Buyer Account</h2>
+            <p class="subtitle">Verified companies attract more proposals. Add your details to build trust.</p>
+        </div>
+
+        <form method="POST" action="/register-company">
+
+            <div class="section-title">1. Basic Info</div>
+
+            <div class="form-group">
+                <label>Company Name</label>
+                <input type="text" name="company_name" required placeholder="e.g. Nexus AI">
+            </div>
+
+            <div class="form-group">
+                <label>Industry / Sector</label>
+                <input type="text" name="industry" required placeholder="e.g. Fintech, Healthcare, E-commerce">
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="form-group">
+                    <label>Website (Optional)</label>
+                    <input type="url" name="website" placeholder="https://">
+                </div>
+                <div class="form-group">
+                    <label>Contact Email</label>
+                    <input type="email" name="email" required placeholder="contact@company.com">
+                </div>
+            </div>
+
+            <div class="section-title">2. Profile Setup</div>
+
+            <div class="form-group">
+                <label>Short Company Bio</label>
+                <textarea name="bio" rows="3" placeholder="Tell freelancers who you are and what you do..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Logo / Brand Image (URL or Upload)</label>
+                <input type="text" name="logo" placeholder="Upload logic simulated (enter URL)">
+                <div class="tip">A professional logo increases trust by 30%.</div>
+            </div>
+
+            <div class="section-title">3. Verification</div>
+
+            <div class="form-group">
+                <label>Business Registration / ID (Optional)</label>
+                <input type="file" name="verification_doc">
+                <div class="tip">Upload a clear copy of your business ID to get the "Verified Client" badge.</div>
+            </div>
+
+            <!-- Password Section -->
+            <div class="form-group" style="margin-top: 2rem;">
+                <label>Login Password</label>
+                <input type="password" name="password" required placeholder="Create a secure password">
+            </div>
+
+            <!-- Job Posting Section (Combined Flow) -->
+            <div class="section-title"
+                style="border-top: 2px dashed #e2e8f0; margin-top: 3rem; padding-top: 2rem; color: var(--primary);">🚀
+                Post Your First Job (Optional)</div>
+            <p style="font-size: 0.9rem; color: #64748b; margin-bottom: 1.5rem;">Get started immediately by posting your
+                first opportunity now.</p>
+
+            <div class="form-group">
+                <label style="color: var(--dark);">Job Title</label>
+                <div class="tip" style="margin-bottom: 0.5rem;">“What’s the main task you need done?”</div>
+                <input type="text" name="job_title" placeholder="e.g. React Developer for Dashboard UI">
+            </div>
+
+            <div class="form-group">
+                <label style="color: var(--dark);">Job Description</label>
+                <div class="tip" style="margin-bottom: 0.5rem;">“Describe your project clearly. Include scope,
+                    deliverables, and expectations.”</div>
+                <textarea name="job_description" rows="5"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label style="color: var(--dark);">Skills Required</label>
+                <div class="tip" style="margin-bottom: 0.5rem;">“Which skills or tools are essential?”</div>
+                <input type="text" name="job_skills" placeholder="e.g. Node.js, MongoDB, Figma">
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="form-group">
+                    <label style="color: var(--dark);">Budget</label>
+                    <div class="tip" style="margin-bottom: 0.5rem;">“Set your budget range or fixed price.”</div>
+                    <div
+                        style="font-size: 0.75rem; color: #166534; background: #dcfce7; padding: 4px; border-radius: 4px; margin-bottom:0.5rem; display:inline-block;">
+                        (Tip: Fair budgets attract serious freelancers.)</div>
+                    <input type="number" name="job_budget" placeholder="USD Amount">
+                </div>
+                <div class="form-group">
+                    <label style="color: var(--dark);">Deadline</label>
+                    <div class="tip" style="margin-bottom: 0.5rem;">“When do you need this completed?”</div>
+                    <input type="number" name="job_duration" placeholder="Days">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label style="color: var(--dark);">Attachments</label>
+                <div class="tip" style="margin-bottom: 0.5rem;">“Upload reference files, wireframes, or documents to
+                    help freelancers understand your vision.”</div>
+                <input type="file" name="job_attachments" multiple>
+            </div>
+
+            <button type="submit">Create Account & Post Job</button>
+
+            <p style="text-align: center; margin-top: 1.5rem; font-size: 0.9rem; color: #64748b;">
+                Already registered? <a href="/login"
+                    style="color: var(--primary); text-decoration: none; font-weight: 600;">Sign In</a>
+            </p>
+        </form>
+    </div>
+</body>
+
+</html>
